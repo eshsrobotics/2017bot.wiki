@@ -1,0 +1,15 @@
+==Networking setup on the RoboRIO==
+
+(NB: A diagram would be helpful here.)
+
+We found some fantastic information on 2017 RoboRIO networking [http://wpilib.screenstepslive.com/s/4485/m/13503/l/242608-roborio-networking here].  The long and short of it is that  IP addresses are wirelessly assigned to our network in the IP range 10.17.59.20-10.17.59.199.  (The "17.59" there is obviously our team number.)  Thus:
+
+* To '''determine the IP address of the RoboRIO''' from a driver station laptop:
+*# Download <tt>nmap</tt> (you'll probably want the Windows installer) from http://www.nmap.org.
+*#* ''Note'': I don't ''think'' you need to install the <tt>npcap</tt> component of NMap; it's only necessary to do port scans as a non-admin.  (Need to confirm this.)
+*# Execute the following command.
+*#: <pre>nmap -PN -p 22,80,443 10.17.59.20-199</pre>
+*#: This will scan the entire 10.TE.AM.{20..199} subnet looking for hosts that are listening on the standard SSH, HTTP, and HTTPS ports respectively.  You are looking for a host that says ports 22, 80, and 443 are all '''open''' (not "filtered").
+*# Visit http://10.17.59.x, where x was determined by <tt>nmap</tt>, and confirm that you see the web interface for the RoboRIO.
+*#* For God-knows-what-reason, the web interface requires Microsoft Silverlight, so you're probably better off visiting it in Internet Explorer.
+*# You should be able to SSH into <tt>10.17.59.x</tt> using [http://www.putty.org PuTTY].  The login is <tt>admin</tt> and there is no password.
