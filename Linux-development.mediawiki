@@ -3,7 +3,7 @@
 
 But when you clone our 2017bot repository and import it into Eclipse, you will notice build errors for the entire <tt>edu.wpi.first.wpilibj</tt> namespace hierarchy.  To fix this, you need to ''also'' install the WPILib Eclipse plugin.  On Windows, there is an installer that takes care of this, but Linux users have no such luck!
 
-Following either of the following strategies should make the build errors vanish.
+Following either of the following strategies should make the build errors vanish.  Note that Eclipse needs to restart in order to "see" the plugins.
 
 ===The easy way===
 It wasn't immediately obvious to me but as it turns out<ref>http://wpilib.screenstepslive.com/s/4485/m/13810/l/145002-installing-eclipse-c-java, retrieved 2017-01-16.</ref>, there's an official Eclipse plugin repository for FRC.  Downloading the plugins that way eliminates the need to build them locally.
