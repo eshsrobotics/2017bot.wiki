@@ -3,17 +3,27 @@
 
 But when you clone our 2017bot repository and import it into Eclipse, you will notice build errors for the entire <tt>edu.wpi.first.wpilibj</tt> namespace hierarchy.  To fix this, you need to ''also'' install the WPILib Eclipse plugin.  On Windows, there is an installer that takes care of this, but Linux users have no such luck!
 
-Here's how I did it:
-## From a forum post<ref>https://www.chiefdelphi.com/forums/showthread.php?p=1387787#post1387787, retrieved 2016-01-15.</ref>, I learned where to find the '''[https://github.com/wpilibsuite source code for WPILib]'''.
+Following either of the following strategies should make the build errors vanish.
+
+===The easy way===
+It wasn't immediately obvious to me but as it turns out<ref>http://wpilib.screenstepslive.com/s/4485/m/13810/l/145002-installing-eclipse-c-java, retrieved 2017-01-16.</ref>, there's an official Eclipse plugin repository for FRC.  Downloading the plugins that way eliminates the need to build them locally.
+
+# From Eclipse, navigate to Help &rarr; Install New Software &rarr; Add.
+# Set '''Name''' to "FRC Plugins" and set '''Location''' to http://first.wpi.edu/FRC/roborio/release/eclipse/.
+# Click '''Ok''' and wait for a few seconds.
+# Eclipse will list the C++ and Java plugins available there.  Select both and then accept the license agreement.
+
+===The hard way===
+This was the approach I first took.  It works fine, though it takes more effort.
+
+## From a forum post<ref>https://www.chiefdelphi.com/forums/showthread.php?p=1387787#post1387787, retrieved 2017-01-15.</ref>, I learned where to find the '''[https://github.com/wpilibsuite source code for WPILib]'''.
 ## Conveniently, one of the pinned Git repositories was [https://github.com/wpilibsuite/EclipsePlugins EclipsePlugins], which I cloned to a local directory using:<pre>
 git clone -v https://github.com/wpilibsuite/EclipsePlugins.git ~/FRC-Eclipse-Plugins</pre>
 ## The instructions in the repo's README file stated that building would require Java 8 (which I already had) and Maven (which I did not), so I installed my distro's <tt>maven</tt> package.
 ## Building was as simple as entering the <tt>FRC-Eclipse-Plugins</tt> directory and executing <code>./gradlew build</code>.  The build involved a lot of Maven downloads into <tt>~/.m2</tt> so it took a while, but that only had to be done once.
 ## As the README file states, after the build, the Eclipse plugins are copied to <tt>~/FRC-Eclipse-Plugins/edu.wpi.first.wpilib.plugins.updatesite/target/site/</tt>.  (Note the '''site.xml''' file in that location; it's important.)
-## I was stuck for what to do next until a web search for <tt>wpilib install eclipse plugins<tt> turned up the "Intro to Eclipse Plugins" page on the (official?) WPILib Developer's Guide <ref>https://petermitrano.github.io/WPILib_Developers_Guide/tutorials/Eclipise%20Plugins/intro_to_eclipse_plugins.html</ref>
-## Following the instructions there, I navigated to Help &rarr; Install New software &rarr; Add &rarr; Local &rarr; and browsed to <tt>~/FRC-Eclipse-Plugins/edu.wpi.first.wpilib.plugins.updatesite/target/site/</tt>.  Eclipse listed the C++ and Java plugins available there, I selected both, and then accepted the license agreement.
-
-That's all I had to do.  The build error
+## I was stuck for what to do next until a web search for <tt>wpilib install eclipse plugins<tt> turned up the "Intro to Eclipse Plugins" page on the (official?) WPILib Developer's Guide <ref>https://petermitrano.github.io/WPILib_Developers_Guide/tutorials/Eclipise%20Plugins/intro_to_eclipse_plugins.html, retrieved 2017-01-16.</ref>
+## Following the instructions there, I navigated to Help &rarr; Install New software &rarr; Add &rarr; Local &rarr; and browsed to <tt>~/FRC-Eclipse-Plugins/edu.wpi.first.wpilib.plugins.updatesite/target/site/</tt>.  (I knew I had the right directory because of the presence of <tt>site.xml</tt>.)  Eclipse listed the C++ and Java plugins available there, I selected both, and then accepted the license agreement.
 
 ==References==
 <references />
