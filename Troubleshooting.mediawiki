@@ -14,3 +14,11 @@ We found some fantastic information on 2017 RoboRIO networking [http://wpilib.sc
 *# Visit http://10.17.59.x, where x was determined by <tt>nmap</tt>, and confirm that you see the web interface for the RoboRIO.
 *#* For God-knows-what-reason, the web interface requires Microsoft Silverlight, so you're probably better off visiting it in Internet Explorer.
 *# You should be able to SSH into <tt>10.17.59.x</tt> using [http://www.putty.org PuTTY].  The login is <tt>admin</tt> and there is no password.
+
+==How will we network the NVIDIA Jetson TK1?==
+* We are going to connect the NVIDIA Jetson to the same router as the roboRIO. The NVIDIA Jetson needs to the know IP address of the roboRIO through the router by some means (?). The IP address of the roboRIO seems constant under two certain circumstances (USB and Wireless).
+* We need to figure out which protocol we are planning on using for the NVIDIA Jetson to connect to the roboRIO (possibly SSH) to send files (?) to it and then do certain commands that we set up. 
+* We will have a configure file (that will specify the IP addresses that the roboRIO should be apart of) on the NVIDIA Jetson that will find the IP address of the roboRIO and find which one it is suppose to connect to the roboRIO.
+* At the competition the officials will reflash the router or radio with the competition configuration. Which could change the IP configuration. 
+# The NVIDIA Jetson will have to configure itself to find the roboRIO with the roboRIO's new IP address.
+# The NVIDIA Jetson will also need to change the configuration when officials flash the router or radio. It might change the DHCP address.
