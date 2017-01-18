@@ -1,5 +1,4 @@
-The list of links are used to help teams know where to find the information they need to see what is going on with the robot or anything of that matter.
+List of useful links related to FRC.
 
-http://www.ni.com/pdf/manuals/374474a.pdf
-
-User manual for roboRIO
+* http://www.ni.com/pdf/manuals/374474a.pdf[roboRIO User Manual]
+* https://wpilib.screenstepslive.com/s/4485/m/24194[Vision Processing Resources]
