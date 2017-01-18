@@ -9,16 +9,14 @@ We found some fantastic information on 2017 RoboRIO networking [http://wpilib.sc
 *#* ''Note'': I don't ''think'' you need to install the <tt>npcap</tt> component of NMap; it's only necessary to do port scans as a non-admin.  (Need to confirm this.)
 *# Execute the following command.
 *#: <pre>nmap -PN -p 22,80,443 10.17.59.20-199</pre>
-*#:* NOTE: It should be set to 10.17.59.25
+*#:* NOTE: It should default to 10.17.59.25
 *#: This will scan the entire 10.TE.AM.{20..199} subnet looking for hosts that are listening on the standard SSH, HTTP, and HTTPS ports respectively.  You are looking for a host that says ports 22, 80, and 443 are all '''open''' (not "filtered").
 *# Visit http://10.17.59.x, where x was determined by <tt>nmap</tt>, and confirm that you see the web interface for the RoboRIO.
 *#* For God-knows-what-reason, the web interface requires Microsoft Silverlight, so you're probably better off visiting it in Internet Explorer.
 *# You should be able to SSH into <tt>10.17.59.x</tt> using [http://www.putty.org PuTTY].  The login is <tt>admin</tt> and there is no password.
 
 ==How will we network the NVIDIA Jetson TK1?==
-* We are going to connect the NVIDIA Jetson to the same router as the roboRIO. The NVIDIA Jetson needs to the know IP address of the roboRIO through the router by some means (?). The IP address of the roboRIO seems constant under two certain circumstances (USB and Wireless).
-* We need to figure out which protocol we are planning on using for the NVIDIA Jetson to connect to the roboRIO (possibly SSH) to send files (?) to it and then do certain commands that we set up. 
-* We will have a configure file (that will specify the IP addresses that the roboRIO should be apart of) on the NVIDIA Jetson that will find the IP address of the roboRIO and find which one it is suppose to connect to the roboRIO.
+* We are going to connect the NVIDIA Jetson to the same router as the roboRIO. The NVIDIA Jetson needs to the be able to dynamically connect to the IP address of the roboRIO programatically. The IP address of the roboRIO seems constant under two certain circumstances (USB and Wireless).
+* We need to figure out which protocol (SSH,HTTP,FTP) we are planning on using for the NVIDIA Jetson to connect to the roboRIO to send files to it and then execute commands based off of that data. 
 * At the competition the officials will reflash the router or radio with the competition configuration. Which could change the IP configuration. 
-# The NVIDIA Jetson will have to configure itself to find the roboRIO with the roboRIO's new IP address.
-# The NVIDIA Jetson will also need to change the configuration when officials flash the router or radio. It might change the DHCP address.
+** The NVIDIA Jetson will have to configure itself to find the roboRIO's new IP address.
