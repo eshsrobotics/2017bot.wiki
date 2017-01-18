@@ -9,6 +9,7 @@ We found some fantastic information on 2017 RoboRIO networking [http://wpilib.sc
 *#* ''Note'': I don't ''think'' you need to install the <tt>npcap</tt> component of NMap; it's only necessary to do port scans as a non-admin.  (Need to confirm this.)
 *# Execute the following command.
 *#: <pre>nmap -PN -p 22,80,443 10.17.59.20-199</pre>
+*#:* NOTE: It should be set to 10.17.59.25
 *#: This will scan the entire 10.TE.AM.{20..199} subnet looking for hosts that are listening on the standard SSH, HTTP, and HTTPS ports respectively.  You are looking for a host that says ports 22, 80, and 443 are all '''open''' (not "filtered").
 *# Visit http://10.17.59.x, where x was determined by <tt>nmap</tt>, and confirm that you see the web interface for the RoboRIO.
 *#* For God-knows-what-reason, the web interface requires Microsoft Silverlight, so you're probably better off visiting it in Internet Explorer.
