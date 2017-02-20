@@ -26,3 +26,5 @@
 * The NVIDIA Jetson is then attatched to the DAP-1522 via LAN 2.
 * When off the field, we can use the LAN 3 port to connect the Robot to the Driver Station
 * When on the field, the Driver Station is connected to the Game Router via Ethernet. The Game Router then connects to our router via wi-fi. 
+
+*How will the use of the switch affect our connection the Jetson? Because it assigns no IP address, the connection would be read as the connection to the switch router, not the Jetson. Food for thought.
