@@ -18,22 +18,18 @@
 * This configuration has an Ethernet connection to the driver station via port 802.3afPOE. This leaves no Ethernet port to connect to the Jetson.
 * This causes various complications. We cannot work with the Jetson at all, as we are not allowed to have wireless connection at this point. Possible solutions may be related to solutions for the issues with Field Configuration.
 
-==Potential Solutions==
+==Solutions==
 * Switches are allowed on the robot. Old routers may be used as a switch, provided that it does not assign IP addresses. 
 * The proposed plan is to use an old DAP-1522 router and stop it from assigning IP addresses.
 * The Router from this year connects via Ethernet to the RoboRIO on port 18-24vPOE.
 * Ethernet port 802.3afPOE is then used to connect to the altered DAP-1522 via LAN 1.
-* The NVIDIA Jetson is then attached to the DAP-1522 via LAN 2.
+* The NVIDIA Jetson is then attatched to the DAP-1522 via LAN 2.
 * When off the field, we can use the LAN 3 port to connect the Robot to the Driver Station
 * When on the field, the Driver Station is connected to the Game Router via Ethernet. The Game Router then connects to our router via wi-fi. 
 
 *How will the use of the switch affect our connection the Jetson? Because it assigns no IP address, the connection would be read as the connection to the switch router, not the Jetson. Food for thought.
 
-==Our Solution, Step By Step ==
-===Electrical Preparation==
-# The lab has a pile of old, mismatched AC adapters that no one is using.  We looked for adapters with barrel connectors that happened to fit into our DAP-1522 and OMP5-AC power receptacles.
-# The barrel connectors were cut so that their VCC and ground wires could be plugged into the robot's Voltage Regulation Module (the DAP-1522 uses the 5V, 2A rail and the OMP5-AC uses the 12V, 2A rail.)
-===Preparing the DAP-1522===
-# There is a small black switch at the back.  We flipped it to 2.4 GHz Access Point mode so that we could actually access the device.
-# The device happened to be previously configured with an IPv4 address of 10.17.59.1, so accessing http://10.17.59.1 got us to the configuration UI.  Within that UI:
-#* (Currently not working for us.  Stay tuned.)
+==D-Link DAP-1522 bridge configuration==
+
+To turn one of our old D-Link wireless routers (specifically, the one with a MAC address of C8:D3:A3:46:53:E8) into a bridge:
+# Access http:
