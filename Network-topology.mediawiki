@@ -31,7 +31,9 @@ tegra-ubuntu$ sudo apt-mark hold xserver-xorg-core
 </pre>
 # '''Enable the Universe repository''' so that you can install the OpenCV package.
 # ''(Install required packages)''
-# '''Configure the Jetson to have a static address''' in the 10.0.0.* subnet.
+# '''Configure the Jetson to have a static address''' in the 10.0.0.* subnet.  Here are the settings we used:
+#; Subnet mask: 255.255.255.0
+#; Gateway: 10.0.0.1
 # '''Connect the Jetson to the switch.'''
 # Ensure that '''mDNS''' is working properly:
 ## If you're running a firewall on the Jetson (we didn't), then open up <code>UDP/5353</code>.
