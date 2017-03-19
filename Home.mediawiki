@@ -7,5 +7,5 @@ https://content.vexrobotics.com/vexpro/pdf/217-8080-Talon-SRX-User-Guide-2014122
 ==Articles==
 * If you need to troubleshoot known problems, try our new [[Troubleshooting]] page.
 * [[Linux development|Some notes]] for building on Linux.
-* [[Network topology|Network topology (old version)]]
+* [[Network topology (old)|Network topology (old version)]]
 * [[Network topology|Network topology (official version)]]
