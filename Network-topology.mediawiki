@@ -3,20 +3,23 @@
 FRC introduced a new robot radio in 2017, the OM5P-AC, which only has two ports.  This vastly complicated the networking situation for our robot since we have up to three devices that need to be connected to the robot network at once.  This article will attempt to explain what devices we use, what the problem we encountered was, what our solution was, and how to connect the robot's components from scratch in case that needs to be done again.
 
 ==Devices==
-
-# OM5P-AC Robot Radio (FRC standard.)
+# '''OM5P-AC Robot Radio''' (FRC standard.)
 #* Serves as a DHCP and DNS server.
 #* *When configured with the competition software*:
 #** Has no driver-accessible wireless interface
 #** Web interface is ''disabled'' (you must use the configuration utility to change its settings)
-# RoboRIO (FRC standard.)
+# '''RoboRIO''' (FRC standard.)
 #* Hosts the WPILib robot code (usually Java-based, but not always.)
 #* Requires [http://wpilib.screenstepslive.com/s/4485/m/13503/l/144984-imaging-your-roborio imaging] before it can be used
 #* Eclipse can deploy on these devices using either Ethernet or USB.
 #** The WPILib Build.xml tries each of the potential DNS names or IP addresses in sequence.
-# NVidia Jetson TK1 system on a chip (off-the-shelf purchase.)
-#* Runs an ''almost'' bog-standard Ubuntu.
-
+# '''NVidia Jetson TK1''' system on a chip (off-the-shelf purchase.)
+#* Runs an ''almost'' bog-standard Ubuntu, with a powerful processor so that PapasVision processing is I/O-bound rather than CPU-bound.
+# '''NetGear gs605 Gigabit Ethernet Switch''' (off-the-shelf purchase.)
+#* Purchased ''specifically'' because it has a 12V, 0.5A power connection which is perfect for our robot's voltage regulation module (VRM.)  The other NetGear consumer routers use weird amperages, and none of us want to add a transformer to the robot.
+#* Doesn't seem to have a web interface.
+# One or more '''Windows 7+ driver station laptops.'''
+#* You're going to need a very long Ethernet cable to tether to the robot for testing!
 
 ==Setup, from the bottom up==
 ===Configuring the robot radio===
@@ -38,3 +41,4 @@ tegra-ubuntu$ dpkg -l "*nss*"</pre>
 hosts: files mdns4_minimal[NOTFOUND=return] dns</pre>
 ## Run the following command and confirm that you can see the RoboRIO's mDNS name, '''roboRIO-1759-RFC''':<pre>
 tegra-ubuntu$ avahi-browse -alr</pre>You can also use the <code>avahi-discover</code> GUI to browse zeroconf services.
+===Configuring your driver station===
