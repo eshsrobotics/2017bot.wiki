@@ -24,6 +24,17 @@ FRC introduced a new robot radio in 2017, the OM5P-AC, which only has two ports.
 ===Configuring your new Jetson TK1 (or verifying the setup of an existing one)===
 # '''Block future package updates from breaking the graphics driver''' by executing the following command:
 #:<pre>
-sudo apt-mark hold xserver-xorg-core
+tegra-ubuntu$ sudo apt-mark hold xserver-xorg-core
 </pre>
-# ''Enable the Universe repository''' so that you can install the OpenCV package.
+# '''Enable the Universe repository''' so that you can install the OpenCV package.
+# ''(Install required packages)''
+# '''Configure the Jetson to have a static address''' in the 10.0.0.* subnet.
+# '''Connect the Jetson to the switch.'''
+# Ensure that '''mDNS''' is working properly:
+## If you're running a firewall on the Jetson (we didn't), then open up <code>UDP/5353</code>.
+## Use the following command to determine if <code>libnss-mdns</code> and <code>lib32nss-mdns</code> are installed:<pre>
+tegra-ubuntu$ dpkg -l "*nss*"</pre>
+## Confirm that <code>/etc/nsswitch.conf</code> contains a line that resembles the following:<pre>
+hosts: files mdns4_minimal[NOTFOUND=return] dns</pre>
+## Run the following command and confirm that you can see the RoboRIO's mDNS name, '''roboRIO-1759-RFC''':<pre>
+tegra-ubuntu$ avahi-browse -alr</pre>You can also use the <code>avahi-discover</code> GUI to browse zeroconf services.
